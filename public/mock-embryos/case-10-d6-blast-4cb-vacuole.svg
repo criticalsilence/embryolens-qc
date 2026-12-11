@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  
+  <defs>
+    <radialGradient id="bg-c10" cx="48%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#c1bbb0"/>
+      <stop offset="58%" stop-color="#9b9588"/>
+      <stop offset="88%" stop-color="#5e5a52"/>
+      <stop offset="100%" stop-color="#2c2a26"/>
+    </radialGradient>
+    <radialGradient id="zp-ring-c10" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#e7e3d8" stop-opacity="0.12"/>
+      <stop offset="76%" stop-color="#cfc9bc" stop-opacity="0.22"/>
+      <stop offset="88%" stop-color="#f2efe7" stop-opacity="0.58"/>
+      <stop offset="94%" stop-color="#69655c" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#3c3a35" stop-opacity="0.88"/>
+    </radialGradient>
+    <radialGradient id="cell-hmc-c10" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#f4f1ea" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#c6c0b2" stop-opacity="0.88"/>
+      <stop offset="82%" stop-color="#7c776c" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#47443d" stop-opacity="0.96"/>
+    </radialGradient>
+    <radialGradient id="cavity-c10" cx="52%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#dfdbd0" stop-opacity="0.45"/>
+      <stop offset="72%" stop-color="#b5afa1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6b675e" stop-opacity="0.55"/>
+    </radialGradient>
+    <radialGradient id="icm-grad-c10" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#e9e4d9" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#a8a193" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#524e46" stop-opacity="0.96"/>
+    </radialGradient>
+    <filter id="grain-c10" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="faintNoise">
+        <feFuncA type="linear" slope="0.08"/>
+      </feComponentTransfer>
+      <feComposite in="faintNoise" in2="SourceGraphic" operator="over"/>
+    </filter>
+    <filter id="soft-c10" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-c10)"/>
+  <g filter="url(#grain-c10)">
+    
+    <circle cx="300" cy="300" r="222" fill="url(#zp-ring-c10)" stroke="#4e4b43" stroke-width="2.1"/>
+    <circle cx="300" cy="300" r="206" fill="url(#cavity-c10)" stroke="#68635a" stroke-width="1.4"/>
+    <!-- Moderate/uneven Grade B/C TE -->
+    <ellipse cx="492.0" cy="300.0" rx="30.4" ry="13.7" transform="rotate(90.0 492.0 300.0)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="477.8" cy="357.8" rx="20.9" ry="13.7" transform="rotate(108.0 477.8 357.8)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="455.4" cy="412.9" rx="30.4" ry="13.7" transform="rotate(126.0 455.4 412.9)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="415.8" cy="459.4" rx="20.9" ry="13.7" transform="rotate(144.0 415.8 459.4)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="359.3" cy="482.4" rx="30.3" ry="13.7" transform="rotate(162.0 359.3 482.4)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="300.0" cy="487.0" rx="21.0" ry="13.7" transform="rotate(180.0 300.0 487.0)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="240.6" cy="483.0" rx="30.3" ry="13.7" transform="rotate(198.0 240.6 483.0)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="184.2" cy="459.4" rx="21.1" ry="13.7" transform="rotate(216.0 184.2 459.4)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="145.1" cy="412.6" rx="30.1" ry="13.7" transform="rotate(234.0 145.1 412.6)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="122.1" cy="357.8" rx="21.2" ry="13.7" transform="rotate(252.0 122.1 357.8)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="107.4" cy="300.0" rx="30.0" ry="13.7" transform="rotate(270.0 107.4 300.0)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="112.7" cy="239.1" rx="21.4" ry="13.7" transform="rotate(288.0 112.7 239.1)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="145.3" cy="187.6" rx="29.8" ry="13.7" transform="rotate(306.0 145.3 187.6)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="190.0" cy="148.7" rx="21.6" ry="13.7" transform="rotate(324.0 190.0 148.7)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="240.4" cy="116.6" rx="29.6" ry="13.7" transform="rotate(342.0 240.4 116.6)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="300.0" cy="103.1" rx="21.8" ry="13.7" transform="rotate(360.0 300.0 103.1)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="359.0" cy="118.3" rx="29.4" ry="13.7" transform="rotate(378.0 359.0 118.3)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="410.0" cy="148.6" rx="22.0" ry="13.7" transform="rotate(396.0 410.0 148.6)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="456.2" cy="186.5" rx="29.1" ry="13.7" transform="rotate(414.0 456.2 186.5)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+<ellipse cx="487.2" cy="239.2" rx="22.3" ry="13.7" transform="rotate(432.0 487.2 239.2)" fill="url(#cell-hmc-c10)" stroke="#545047" stroke-width="1.3" opacity="0.92"/>
+    <!-- Focal dark TE vacuole at 4 o'clock -->
+    <circle cx="428" cy="402" r="24" fill="#46433c" fill-opacity="0.72" stroke="#f0ede4" stroke-width="2"/>
+    <circle cx="422" cy="396" r="8" fill="#dad5c8" fill-opacity="0.35"/>
+    <!-- Very sparse disorganized Grade C ICM -->
+    <circle cx="204" cy="226" r="15" fill="url(#icm-grad-c10)" stroke="#4c4840" stroke-width="1.2" opacity="0.95"/>
+<circle cx="228" cy="218" r="14" fill="url(#icm-grad-c10)" stroke="#4c4840" stroke-width="1.2" opacity="0.95"/>
+<circle cx="222" cy="246" r="15" fill="url(#icm-grad-c10)" stroke="#4c4840" stroke-width="1.2" opacity="0.95"/>
+<circle cx="198" cy="248" r="13" fill="url(#icm-grad-c10)" stroke="#4c4840" stroke-width="1.2" opacity="0.95"/>
+    <!-- Minor necrotic dark foci -->
+    <circle cx="294" cy="462" r="9" fill="#3d3a33" fill-opacity="0.8"/>
+    <circle cx="312" cy="454" r="7" fill="#454139" fill-opacity="0.75"/>
+    
+  </g>
+  <!-- Subtle optical reticle & scale bar (non-PHI) -->
+  <g opacity="0.55" stroke="#22201c" fill="#22201c">
+    <line x1="468" y1="560" x2="558" y2="560" stroke-width="2.5"/>
+    <line x1="468" y1="554" x2="468" y2="566" stroke-width="2"/>
+    <line x1="558" y1="554" x2="558" y2="566" stroke-width="2"/>
+    <text x="513" y="548" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" stroke="none">100 µm</text>
+  </g>
+</svg>

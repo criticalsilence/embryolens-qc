@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  
+  <defs>
+    <radialGradient id="bg-c5" cx="48%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#c2bcb0"/>
+      <stop offset="58%" stop-color="#9b9588"/>
+      <stop offset="88%" stop-color="#5e5a52"/>
+      <stop offset="100%" stop-color="#2c2a26"/>
+    </radialGradient>
+    <radialGradient id="zp-ring-c5" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#e7e3d8" stop-opacity="0.12"/>
+      <stop offset="76%" stop-color="#cfc9bc" stop-opacity="0.22"/>
+      <stop offset="88%" stop-color="#f2efe7" stop-opacity="0.58"/>
+      <stop offset="94%" stop-color="#69655c" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#3c3a35" stop-opacity="0.88"/>
+    </radialGradient>
+    <radialGradient id="cell-hmc-c5" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#f4f1ea" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#c6c0b2" stop-opacity="0.88"/>
+      <stop offset="82%" stop-color="#7c776c" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#47443d" stop-opacity="0.96"/>
+    </radialGradient>
+    <radialGradient id="cavity-c5" cx="52%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#dfdbd0" stop-opacity="0.45"/>
+      <stop offset="72%" stop-color="#b5afa1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6b675e" stop-opacity="0.55"/>
+    </radialGradient>
+    <radialGradient id="icm-grad-c5" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#e9e4d9" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#a8a193" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#524e46" stop-opacity="0.96"/>
+    </radialGradient>
+    <filter id="grain-c5" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="faintNoise">
+        <feFuncA type="linear" slope="0.08"/>
+      </feComponentTransfer>
+      <feComposite in="faintNoise" in2="SourceGraphic" operator="over"/>
+    </filter>
+    <filter id="soft-c5" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg-c5)"/>
+  <g filter="url(#grain-c5)">
+    
+    <circle cx="300" cy="300" r="196" fill="url(#zp-ring-c5)" stroke="#555249" stroke-width="2.5"/>
+    <circle cx="300" cy="300" r="164" fill="#b4aea0" fill-opacity="0.4" stroke="#787368" stroke-width="1.5"/>
+    
+  <g>
+    <circle cx="255" cy="259" r="62" fill="#3a3730" fill-opacity="0.28" filter="url(#soft-c5)"/>
+    <circle cx="252" cy="256" r="62" fill="url(#cell-hmc-c5)" stroke="#58544b" stroke-width="1.6"/>
+    <circle cx="243.32" cy="248.56" r="15.5" fill="#ebe7dc" fill-opacity="0.45" stroke="#6c675d" stroke-width="1"/><circle cx="263.16" cy="263.44" r="12.4" fill="#e6e2d6" fill-opacity="0.42" stroke="#635f56" stroke-width="1"/>
+  </g>
+    
+  <g>
+    <circle cx="349" cy="263" r="50" fill="#3a3730" fill-opacity="0.28" filter="url(#soft-c5)"/>
+    <circle cx="346" cy="260" r="50" fill="url(#cell-hmc-c5)" stroke="#58544b" stroke-width="1.6"/>
+    <circle cx="339" cy="254" r="12.5" fill="#ebe7dc" fill-opacity="0.45" stroke="#6c675d" stroke-width="1"/>
+  </g>
+    
+  <g>
+    <circle cx="271" cy="351" r="52" fill="#3a3730" fill-opacity="0.28" filter="url(#soft-c5)"/>
+    <circle cx="268" cy="348" r="52" fill="url(#cell-hmc-c5)" stroke="#58544b" stroke-width="1.6"/>
+    <circle cx="260.72" cy="341.76" r="13" fill="#ebe7dc" fill-opacity="0.45" stroke="#6c675d" stroke-width="1"/>
+  </g>
+    
+  <g>
+    <circle cx="355" cy="345" r="42" fill="#3a3730" fill-opacity="0.28" filter="url(#soft-c5)"/>
+    <circle cx="352" cy="342" r="42" fill="url(#cell-hmc-c5)" stroke="#58544b" stroke-width="1.6"/>
+    <circle cx="346.12" cy="336.96" r="10.5" fill="#ebe7dc" fill-opacity="0.45" stroke="#6c675d" stroke-width="1"/>
+  </g>
+    
+  <g>
+    <circle cx="309" cy="215" r="40" fill="#3a3730" fill-opacity="0.28" filter="url(#soft-c5)"/>
+    <circle cx="306" cy="212" r="40" fill="url(#cell-hmc-c5)" stroke="#58544b" stroke-width="1.6"/>
+    <circle cx="300.4" cy="207.2" r="10" fill="#ebe7dc" fill-opacity="0.45" stroke="#6c675d" stroke-width="1"/>
+  </g>
+    
+  <g>
+    <circle cx="223" cy="319" r="38" fill="#3a3730" fill-opacity="0.28" filter="url(#soft-c5)"/>
+    <circle cx="220" cy="316" r="38" fill="url(#cell-hmc-c5)" stroke="#58544b" stroke-width="1.6"/>
+    <circle cx="214.68" cy="311.44" r="9.5" fill="#ebe7dc" fill-opacity="0.45" stroke="#6c675d" stroke-width="1"/>
+  </g>
+    <circle cx="310" cy="302" r="14" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="326" cy="312" r="12" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="296" cy="318" r="11" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="386" cy="298" r="13" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="394" cy="314" r="10" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="378" cy="322" r="9" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="234" cy="216" r="11" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="248" cy="204" r="9" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="316" cy="382" r="12" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="332" cy="388" r="9" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+<circle cx="298" cy="392" r="10" fill="url(#cell-hmc-c5)" stroke="#5b574e" stroke-width="1" opacity="0.88"/>
+    
+  </g>
+  <!-- Subtle optical reticle & scale bar (non-PHI) -->
+  <g opacity="0.55" stroke="#22201c" fill="#22201c">
+    <line x1="468" y1="560" x2="558" y2="560" stroke-width="2.5"/>
+    <line x1="468" y1="554" x2="468" y2="566" stroke-width="2"/>
+    <line x1="558" y1="554" x2="558" y2="566" stroke-width="2"/>
+    <text x="513" y="548" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" stroke="none">100 µm</text>
+  </g>
+</svg>

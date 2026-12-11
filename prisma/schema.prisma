@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+  // To migrate to Supabase PostgreSQL:
+  // 1. Change provider to "postgresql"
+  // 2. Uncomment directUrl = env("DIRECT_URL")
+  // 3. Run `npx prisma db push` or `npx prisma migrate deploy`
+}
+
+model User {
+  id                String       @id @default(cuid())
+  email             String       @unique
+  name              String
+  passwordHash      String
+  role              String       @default("Embryologist") // "Embryologist" | "LabAdmin"
+  experienceTier    String       @default("2-5y")         // "<2y" | "2-5y" | "5-10y" | "10+y"
+  researchConsentAt DateTime?
+  createdAt         DateTime     @default(now())
+
+  uploadedCases     EmbryoCase[] @relation("UploadedCases")
+  grades            Grade[]
+}
+
+model EmbryoCase {
+  id                   String    @id @default(cuid())
+  seriesGroupId        String?   // Groups multi-day longitudinal frames of the same embryo (e.g. Day 3 -> Day 5)
+  stageType            String    // "DAY3_CLEAVAGE" | "DAY5_6_BLASTOCYST" | "LONGITUDINAL_SERIES"
+  dayPostFertilization Int       // 3, 4, 5, 6
+  imageUrl             String
+  privacyVerified      Boolean   @default(false)
+  metadataJson         String    @default("{}") // JSON: { caseCode, hpi, maternalAgeBracket, imagingModality, seriesLabel }
+  educationalNoteTr    String    @default("")
+  educationalNoteEn    String    @default("")
+  uploadedById         String?
+  active               Boolean   @default(true)
+  createdAt            DateTime  @default(now())
+
+  uploadedBy           User?     @relation("UploadedCases", fields: [uploadedById], references: [id], onDelete: SetNull)
+  grades               Grade[]
+
+  @@index([seriesGroupId])
+  @@index([stageType])
+  @@index([active])
+}
+
+model Grade {
+  id              String     @id @default(cuid())
+  caseId          String
+  userId          String
+
+  // Blastocyst (Gardner)
+  expansion       Int?       // 1 - 6
+  icm             String?    // "A" | "B" | "C"
+  te              String?    // "A" | "B" | "C"
+
+  // Day 3 Cleavage (Istanbul Consensus)
+  cellCount       Int?       // e.g. 4 - 12
+  fragmentation   String?    // "<10%" | "10-25%" | ">25%"
+  symmetry        String?    // "Even" | "Uneven"
+
+  // Uncertainty & Behavioral Telemetry
+  confidenceScore Int        // 1 - 5
+  flagsJson       String     @default("[]") // JSON array of strings: ["Vacuoles", "Multinucleation", "Arrest Risk", "Out of Focus"]
+  timeToGradeMs   Int        @default(0)
+  createdAt       DateTime   @default(now())
+
+  embryoCase      EmbryoCase @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  user            User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, userId])
+  @@index([caseId])
+  @@index([userId])
+}
+
+model AtlasStage {
+  id              String   @id @default(cuid())
+  stageKey        String   @unique // "zygote" | "cleavage_day3" | "morula_compaction" | "early_blastocyst" | "expanded_blastocyst" | "hatching_blastocyst"
+  orderIndex      Int      @default(0)
+  titleTr         String
+  titleEn         String
+  summaryTr       String
+  summaryEn       String
+  markerGenesJson String   @default("[]") // JSON array of { symbol, roleTr, roleEn, lineage }
+  pathwaysJson    String   @default("[]") // JSON array of { name, detailTr, detailEn, timingHpi }
+}
